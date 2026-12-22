@@ -289,16 +289,13 @@ int InsertNewRecordAtIndex(string filename, int Key, int ByteOffset)
 
     if (path.size() == 1)
     {
-        // Keep the root at node 1 by moving both halves to newly allocated nodes.
         const int leftIndex = allocateFreeNode(filename);
         const int rightIndex = allocateFreeNode(filename);
-        if (leftIndex < 0 || rightIndex < 0)
-        {
-            return -1;
-        }
-        const size_t split = entries.size() / 2;
-        vector<Pair> left(entries.begin(), entries.begin() + static_cast<ptrdiff_t>(split));
-        vector<Pair> right(entries.begin() + static_cast<ptrdiff_t>(split), entries.end());
+
+        const auto middle = entries.begin() + entries.size() / 2;
+        const vector<Pair> left(entries.begin(), middle);
+        const vector<Pair> right(middle, entries.end());
+
         storeNode(filename, leftIndex, makeNode(0, left));
         storeNode(filename, rightIndex, makeNode(0, right));
         storeNode(filename, 1, makeNode(1, {
